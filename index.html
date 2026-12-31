@@ -68,6 +68,7 @@ body.bd{background:#cda878}
 #bt{font-size:58px}#bt .w{flex-basis:auto}.zname{font-size:36px}
 #za .bits li,#zb .bits li{width:94%;margin-inline:0}#za .cap,#zb .cap{font-size:16px;padding:6px 9px}.stk{width:46px;right:-4px;top:14px}#da,#db{flex-wrap:wrap;gap:12px 0}#da svg,#db svg{width:50%;max-width:96px}.okk{font-size:20px}}
 .tz,.uz{width:100%;display:flex;flex-direction:column;align-items:center;position:relative}
+#gf .foot{position:sticky;bottom:-20px;background:#fffaf0;margin:0 -20px -20px;padding:12px 24px 18px;border-top:2px solid #ead9c2;z-index:2}#gf .foot .main{flex:1;font-size:18px}#gf #del{margin:0}
 .bd dialog{border:0;border-radius:4px;background:#fffaf0;color:#3a2620;font-family:Itim,Mitr,sans-serif;--line:#c9ab8d}
 .bd dialog :is(.main,.foot button,.opt label,.opt button){box-shadow:1px 2px 3px #0004}
 #gph{display:grid;gap:10px}#gpv{display:block;max-width:100%;max-height:190px;justify-self:center;border:8px solid #fff;box-shadow:1px 3px 6px #0005;transform:rotate(-2deg)}
@@ -87,10 +88,10 @@ footer p{margin:0;flex-basis:100%;text-align:center;overflow-wrap:anywhere}
 footer button,footer label{display:flex;align-items:center;min-height:44px;padding:0 14px;background:#fff2;color:#fff;cursor:pointer;position:relative;font-size:15px;font-weight:400}
 footer input{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}footer label:focus-within{outline:3px solid #ffd23f}
 #login{position:fixed;inset:0;z-index:9;background:#f7e6d6;color:#3a2620;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
-#login p{margin:0}#login strong{font-size:32px;font-weight:600}
+#login p{margin:0}#loginf{width:min(320px,86vw)}#login .main{box-shadow:1px 2px 3px #0004}#login strong{font-size:32px;font-weight:600}
 </style>
-<footer><p id="mode">บันทึกไว้ในเครื่องนี้เครื่องเดียว ยังไม่เห็นร่วมกับคนอื่น</p><button id="bkup">สำรองข้อมูล</button><label>นำเข้าข้อมูล<input type="file" id="rest" accept=".json,application/json"></label><button id="logout" hidden>ออกจากระบบ</button></footer>
-<div id="login" hidden><strong>หมุดหมาย 2027</strong><p>ลงชื่อเข้าใช้เพื่อเปิดบอร์ด</p><button class="main" id="loginb">เข้าใช้ด้วย Google</button><p id="loginm" role="alert"></p></div>
+<footer><p id="mode">กำลังเปิดข้อมูล…</p><button id="bkup">สำรองข้อมูล</button><label>นำเข้าข้อมูล<input type="file" id="rest" accept=".json,application/json"></label><button id="up" hidden></button><button id="share" hidden>คัดลอกลิงก์ชวนแฟน</button><button id="logout" hidden>ออกจากบอร์ด</button></footer>
+<div id="login" hidden><strong>Vision board 2027</strong><form id="loginf"><label>รหัสบอร์ด<input id="codei" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxxx-xxxxx-xxxxx-xxxxx"></label><button class="main">เปิดบอร์ด</button></form><p id="loginm" role="alert"></p></div>
 
 <style>
 dialog{border:4px solid var(--line);background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px}
@@ -131,19 +132,17 @@ fieldset{border:0;margin:0;padding:0}
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tb"></button></div>
 
 <script>
-// วางค่า firebaseConfig จาก Firebase Console แทน null ด้านล่าง
-// ค่าชุดนี้เปิดเผยได้ ไม่ใช่รหัสผ่าน คนที่เข้าดูได้ถูกกำหนดใน firestore.rules
-// ถ้ายังเป็น null หน้าเว็บจะเก็บข้อมูลไว้ในเครื่องนี้เครื่องเดียว
-window.FIREBASE_CONFIG = null;
-
-/* ตัวอย่าง
+// ค่าชุดนี้เปิดเผยได้ ไม่ใช่รหัสผ่าน คนที่เข้าบอร์ดได้ถูกกำหนดในกฎของ Firestore
 window.FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "ชื่อโปรเจกต์.firebaseapp.com",
-  projectId: "ชื่อโปรเจกต์",
-  appId: "..."
+  apiKey: "AIzaSyB9ETOcXdXiwu375YSDG8rEOFlY91B7K28",
+  authDomain: "visionboard2027.firebaseapp.com",
+  projectId: "visionboard2027",
+  storageBucket: "visionboard2027.firebasestorage.app",
+  messagingSenderId: "536751330925",
+  appId: "1:536751330925:web:850b507b14f0cc583e9164"
 };
-*/
+
+
 </script>
 <script>
 // ที่เก็บข้อมูล: ใช้ Firebase ถ้าตั้งค่าใน config.js แล้ว ไม่งั้นเก็บใน localStorage ของเครื่องนี้
@@ -156,48 +155,125 @@ window.FIREBASE_CONFIG = {
   const $ = i => document.getElementById(i);
   const changed = () => dispatchEvent(new Event('photo'));
 
-  function local() {
-    const KEY = 'vision-board-2027', subs = new Set();
-    const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-    const write = d => { localStorage.setItem(KEY, JSON.stringify(d)); subs.forEach(f => f()); };
-    addEventListener('storage', e => { if (e.key === KEY) subs.forEach(f => f()); });
+  // เก็บเป้าไว้สองที่ในเครื่อง (IndexedDB และสำเนาใน localStorage) แล้วใช้ชุดที่ใหม่กว่าเสมอ รูปเก็บใน IndexedDB
+  async function local(quiet) {
+    const OLD = 'vision-board-2027', MIR = 'vision-board-2027-copy', subs = new Set();
+    const js = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+    const isPhoto = p => p.startsWith('photos/');
+    let D = {}, t = 0, idb = null;
+    const wait = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const tx = (mode, f) => new Promise((ok, no) => {
+      const x = idb.transaction('kv', mode); let out;
+      x.oncomplete = () => ok(out && out.result); x.onerror = x.onabort = () => no(x.error || Error('idb')); out = f(x.objectStore('kv'));
+    });
+    try {
+      idb = await Promise.race([new Promise((ok, no) => { const r = indexedDB.open(OLD, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }), new Promise((_, no) => setTimeout(() => no(Error('idb timeout')), 4000))]);
+      const s = await tx('readonly', o => o.get('data')); if (s) { D = s.d; t = s.t; }
+    } catch (e) { console.warn('IndexedDB ใช้ไม่ได้', e); idb = null; }
+    const pull = () => { const m = js(MIR); if (m && m.t > t) { D = m.d; t = m.t; return true; } return false; };
+    pull();
+    // ย้ายข้อมูลจากหน้าเว็บรุ่นแรก
+    const old = js(OLD);
+    if (old) {
+      const d = { ...D }; let ok = true;
+      for (const [k, v] of Object.entries(old)) {
+        if (!isPhoto(k)) { if (!(k in d)) d[k] = v; }
+        else if (idb) await tx('readwrite', o => o.put(v, k)).catch(() => { ok = false; });
+        else ok = false;
+      }
+      try { await commit(d); if (ok) localStorage.removeItem(OLD); } catch (e) { console.warn(e); }
+    }
+    async function commit(d) {
+      const s = { t: Math.max(Date.now(), t + 1), d }; let saved = false;
+      try { localStorage.setItem(MIR, JSON.stringify(s)); saved = true; } catch (e) { console.warn(e); }
+      if (idb) try { await tx('readwrite', o => o.put(s, 'data')); saved = true; } catch (e) { console.warn(e); }
+      if (!saved) throw Error('save failed');
+      if (s.t > t) { D = d; t = s.t; }
+      subs.forEach(f => f());
+    }
+    let q = Promise.resolve();
+    const write = f => { const r = q.then(() => { pull(); return commit(f({ ...D })); }); q = r.catch(() => {}); return r; };
+    const fresh = () => { if (pull()) subs.forEach(f => f()); };
+    addEventListener('storage', e => { if (e.key === MIR) fresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
+    try { navigator.storage?.persist?.(); } catch {}
+    const home = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    const note = () => { $('mode').textContent = `เก็บไว้ ${Object.keys(D).filter(k => k.startsWith('goals/')).length} เป้า ใน${home ? 'ไอคอนบนหน้าจอโฮม' : 'เบราว์เซอร์นี้'} เปิดจากที่อื่นจะไม่เห็น (รุ่น 3)`; };
+    if (!quiet) { subs.add(note); note(); }
     const watch = f => { subs.add(f); f(); return () => subs.delete(f); };
     return {
-      get: async p => read()[p],
-      set: async (p, v) => write({ ...read(), [p]: v }),
-      update: async (p, v) => { const d = read(); if (!d[p]) throw Error('missing'); write({ ...d, [p]: { ...d[p], ...v } }); },
-      del: async p => { const d = read(); delete d[p]; write(d); },
-      doc: (p, f) => watch(() => f(read()[p])),
-      list: (c, f) => watch(() => f(Object.entries(read()).filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => [k.slice(c.length + 1), v]), false)),
+      get: async p => isPhoto(p) ? (idb ? await tx('readonly', o => o.get(p)) : js(OLD)?.[p]) : D[p],
+      set: async (p, v) => {
+        if (!isPhoto(p)) return write(d => ({ ...d, [p]: v }));
+        if (idb) return void await tx('readwrite', o => o.put(v, p));
+        throw Error('no photo storage');
+      },
+      update: (p, v) => write(d => { if (!d[p]) throw Error('missing'); return { ...d, [p]: { ...d[p], ...v } }; }),
+      del: p => write(d => { delete d[p]; return d; }),
+      doc: (p, f) => watch(() => f(D[p])),
+      list: (c, f) => watch(() => f(Object.entries(D).filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => [k.slice(c.length + 1), v]), false)),
     };
   }
 
+  // บอร์ดออนไลน์: ใครมีรหัสบอร์ดก็เปิดและแก้ได้ ตัวรหัสไม่ได้อยู่ในไฟล์นี้
   async function cloud() {
-    const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(`${FB}firebase-${n}.js`)));
-    const app = A.initializeApp(cfg), auth = U.getAuth(app);
-    const user = await new Promise(ok => {
-      U.onAuthStateChanged(auth, u => { $('login').hidden = !!u; if (u) ok(u); });
-      $('loginb').onclick = async () => {
-        $('loginm').textContent = '';
-        try { await U.signInWithPopup(auth, new U.GoogleAuthProvider()); }
-        catch (e) { console.error(e); $('loginm').textContent = e.code === 'auth/unauthorized-domain' ? 'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)' : 'ลงชื่อเข้าใช้ไม่สำเร็จ ถ้าเปิดจาก LINE ให้เปิดใน Safari หรือ Chrome แทน'; }
-      };
-    });
-    $('mode').textContent = `ลงชื่อเข้าใช้: ${user.email}`;
-    $('logout').hidden = false;
-    $('logout').onclick = async () => { await U.signOut(auth); location.reload(); };
-    const db = F.getFirestore(app), ref = p => F.doc(db, 'boards/main/' + p);
-    return {
+    const KEY = 'vision-board-2027-code', okCode = c => /^[a-z0-9]{5}(-[a-z0-9]{5}){3}$/.test(c);
+    const clean = v => (String(v).toLowerCase().match(/[a-z0-9]{5}(-[a-z0-9]{5}){3}/) || [''])[0];
+    const mem = v => { try { if (v === undefined) return localStorage.getItem(KEY) || ''; v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} return ''; };
+    $('mode').textContent = 'กำลังเชื่อมต่อ…';
+    const [A, F] = await Promise.all(['app', 'firestore'].map(n => import(`${FB}firebase-${n}.js`)));
+    const app = A.initializeApp(cfg);
+    let db;
+    try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+    catch (e) { console.warn(e); db = F.getFirestore(app); }
+    const slow = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Object.assign(Error('slow'), { code: 'slow' })), ms))]);
+    let code = clean(decodeURIComponent(location.hash)) || clean(mem()), msg = '';
+    for (;;) {
+      if (!code) {
+        $('login').hidden = false; $('loginm').textContent = msg;
+        code = await new Promise(ok => { $('loginf').onsubmit = e => { e.preventDefault(); const c = clean($('codei').value); if (c) ok(c); else $('loginm').textContent = 'รหัสต้องเป็นแบบ xxxxx-xxxxx-xxxxx-xxxxx'; }; });
+        $('loginm').textContent = 'กำลังเปิดบอร์ด…';
+      }
+      try { await slow(F.getDoc(F.doc(db, `boards/${code}/settings/names`)), 12000); break; }
+      catch (e) {
+        console.warn(e.code, e.message);
+        if (e.code === 'permission-denied') { msg = 'รหัสไม่ถูกต้อง หรือยังไม่ได้ตั้งกฎใน Firebase'; mem(''); code = ''; }
+        else break;               // ออฟไลน์: ใช้ข้อมูลที่เคยโหลดไว้ แล้วเชื่อมต่อเองเมื่อมีเน็ต
+      }
+    }
+    mem(code); $('login').hidden = true;
+    if (clean(location.hash) !== code) history.replaceState(null, '', '#' + code);
+    const root = `boards/${code}/`, ref = p => F.doc(db, root + p);
+    // ถ้าเน็ตช้า ไม่ต้องรอ ระบบจะส่งขึ้นให้เองเมื่อเชื่อมต่อได้
+    const send = p => slow(p, 6000).catch(e => { if (e.code !== 'slow') throw e; });
+    const link = () => `${location.origin}${location.pathname}?openExternalBrowser=1#${code}`;
+    $('share').hidden = $('logout').hidden = false;
+    $('share').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('share').textContent = 'คัดลอกลิงก์แล้ว'; } catch { $('share').textContent = 'คัดลอกไม่ได้ ลองอีกครั้ง'; } setTimeout(() => $('share').textContent = 'คัดลอกลิงก์ชวนแฟน', 2500); };
+    $('logout').onclick = () => { mem(''); history.replaceState(null, '', location.pathname); location.reload(); };
+    const me = {
       get: async p => { const s = await F.getDoc(ref(p)); return s.exists() ? s.data() : undefined; },
-      set: (p, v) => F.setDoc(ref(p), v),
-      update: (p, v) => F.updateDoc(ref(p), v),
-      del: p => F.deleteDoc(ref(p)),
+      set: (p, v) => send(F.setDoc(ref(p), v)),
+      update: (p, v) => send(F.updateDoc(ref(p), v)),
+      del: p => send(F.deleteDoc(ref(p))),
       doc: (p, f, no) => F.onSnapshot(ref(p), s => f(s.exists() ? s.data() : undefined), no),
-      list: (c, f, no) => F.onSnapshot(F.collection(db, 'boards/main/' + c), { includeMetadataChanges: true }, s => f(s.docs.map(d => [d.id, d.data()]), s.metadata.fromCache), no),
+      list: (c, f, no) => F.onSnapshot(F.collection(db, root + c), { includeMetadataChanges: true }, s => {
+        if (c === 'goals') $('mode').textContent = s.metadata.hasPendingWrites ? 'กำลังส่งขึ้นออนไลน์…' : s.metadata.fromCache ? 'ออฟไลน์อยู่ จะอัปเดตเมื่อต่อเน็ตได้ (รุ่น 4)' : `ออนไลน์ เห็นร่วมกัน ${s.docs.length} เป้า (รุ่น 4)`;
+        f(s.docs.map(d => [d.id, d.data()]), s.metadata.fromCache);
+      }, no),
     };
+    // เป้าที่เคยเก็บไว้ในเครื่องนี้ ย้ายขึ้นบอร์ดร่วมได้
+    local(true).then(L => {
+      let mine = []; L.list('goals', r => { mine = r.map(([id, v]) => ({ ...v, id })); });
+      window.moveUp = async () => {
+        const photos = {}; for (const g of mine) if (g.img) { const v = await L.get('photos/' + g.img); if (v) photos[g.img] = v.data; }
+        return { version: 1, names: await L.get('settings/names'), goals: mine, photos };
+      };
+      window.localIds = mine.map(g => g.id); dispatchEvent(new Event('localready'));
+    }).catch(console.warn);
+    return me;
   }
 
-  const ready = (async () => { back = cfg ? await cloud() : local(); return back; })();
+  const ready = (async () => { back = cfg ? await cloud() : await local(); return back; })();
 
   const db = {
     doc: p => ({
@@ -208,7 +284,7 @@ window.FIREBASE_CONFIG = {
   };
 
   // รูปเก็บเป็นข้อความในเอกสารเดียว จึงย่อให้ไม่เกินขนาดที่ Firestore รับได้
-  const LIMIT = cfg ? 700000 : 250000;
+  const LIMIT = 700000;
   async function encode(blob) {
     const u = URL.createObjectURL(blob);
     try {
@@ -227,7 +303,7 @@ window.FIREBASE_CONFIG = {
     async upload(blob) {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), data = await encode(blob);
       try { await back.set('photos/' + id, { data }); }
-      catch (e) { throw e.name === 'QuotaExceededError' ? Object.assign(e, { code: 22, full: true }) : e; }
+      catch (e) { throw Object.assign(Error('photo'), { full: e?.name === 'QuotaExceededError' }); }
       urls.set(id, data); return { id };
     },
   };
@@ -258,7 +334,7 @@ window.FIREBASE_CONFIG = {
       return n;
     },
   };
-  ready.catch(e => { console.error(e); $('mode').textContent = 'เชื่อมต่อ Firebase ไม่ได้ ตรวจค่าใน config.js'; });
+  ready.catch(e => { console.error(e); $('mode').textContent = 'เชื่อมต่อไม่ได้ ตรวจเน็ตแล้วเปิดใหม่'; });
 })();
 </script>
 <script>
@@ -276,11 +352,11 @@ function toast(t,b,f){clearTimeout(tmr);$('tt').textContent=t;$('tb').hidden=!b;
 $('tb').onclick=()=>{$('toast').hidden=true;undo?.()};
 async function save(f){
   if(!db||!ready){toast('ยังเชื่อมที่เก็บข้อมูลไม่ได้ ลองเปิดหน้านี้ใหม่นะ');return false}
-  try{await f();return true}catch(e){console.error(e);toast('บันทึกไม่ได้ ตรวจว่าอีเมลนี้มีสิทธิ์และต่อเน็ตอยู่');return false}
+  try{await f();return true}catch(e){console.error(e);toast(window.FIREBASE_CONFIG?'บันทึกไม่ได้ ตรวจรหัสบอร์ดและการต่อเน็ต':'บันทึกไม่ได้ เครื่องนี้ไม่ให้เว็บเก็บข้อมูล ลองปิดโหมดไม่ระบุตัวตน');return false}
 }
 const put=g=>{const{id,...d}=g;return db.doc('goals/'+id).set(d)};
 
-const draw=()=>board();
+const draw=()=>{board();upBtn()};
 /* ---------- cut-and-paste board ---------- */
 const rnd=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
 const torn=(R,m=5,n=13)=>{const o=[],j=()=>(R()*m).toFixed(1)+'px';for(let i=0;i<n;i++)o.push(`${(i/n*100).toFixed(1)}% ${j()}`);for(let i=0;i<n;i++)o.push(`calc(100% - ${j()}) ${(i/n*100).toFixed(1)}%`);for(let i=n;i>0;i--)o.push(`${(i/n*100).toFixed(1)}% calc(100% - ${j()})`);for(let i=n;i>0;i--)o.push(`${j()} ${(i/n*100).toFixed(1)}%`);return`polygon(${o.join()})`};
@@ -340,6 +416,11 @@ addEventListener('photo',()=>{board();if($('gd').open)showImg()});
 $('bkup').onclick=async()=>{if(!ready)return toast('ข้อมูลยังโหลดไม่เสร็จ');try{const d=await window.store.backup(goals,names),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='goals-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}catch(e){console.error(e);toast('สำรองข้อมูลไม่ได้')}};
 $('rest').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!ready)return toast('ข้อมูลยังโหลดไม่เสร็จ');try{const n=await window.store.restore(JSON.parse(await f.text()),goals,names);toast(n?`นำเข้าแล้ว ${n} เป้า`:'เป้าในไฟล์นี้มีอยู่แล้ว')}catch(x){console.error(x);toast('นำเข้าไม่ได้ ตรวจว่าเป็นไฟล์สำรองจากหน้านี้')}};
 
+const upBtn=()=>{const h=new Set(goals.map(g=>g.id)),n=(window.localIds||[]).filter(i=>!h.has(i)).length;$('up').hidden=!ready||!n||!!moved;$('up').textContent=`ย้าย ${n} เป้าในเครื่องนี้ขึ้นบอร์ดร่วม`};
+let moved=false;try{moved=localStorage.getItem('vision-board-2027-moved')}catch{}
+addEventListener('localready',upBtn);
+$('up').onclick=async()=>{$('up').disabled=true;try{const n=await window.store.restore(await window.moveUp(),goals,names);moved=true;try{localStorage.setItem('vision-board-2027-moved','1')}catch{}toast(`ย้ายขึ้นแล้ว ${n} เป้า`)}catch(e){console.error(e);toast('ย้ายไม่สำเร็จ ลองใหม่อีกครั้ง')}$('up').disabled=false;upBtn()};
+
 /* photos */
 let assets=null,img='',busy=false;
 const showImg=()=>{$('gpv').hidden=$('gpx').hidden=!img;if(img)$('gpv').src=window.store.photo(img);else $('gpv').removeAttribute('src')};
@@ -357,12 +438,14 @@ function openGoal(g,id=g?.id||null){
   edit=id;
   $('gh').textContent=id?'แก้ไขเป้าหมาย':'เพิ่มเป้าหมาย';$('gt').value=g.title||'';$('gn').value=g.note||'';$('go').value=g.memo||'';$('gm').value=g.month||0;
   $('gw').innerHTML=['a','us','b'].map(k=>`<label><input type="radio" name="w" id="w-${k}" value="${k}" ${k===side(g)?'checked':''}>${esc(nm(k))}</label>`).join('');
-  picks();$('del').hidden=!id;$('gol').hidden=!g.done;$('gdn').checked=!!g.done;$('gdl').hidden=!id;$('ger').hidden=true;img=okId(g.img)?g.img:'';showImg();$('gph').hidden=!assets;if(!$('gd').open)$('gd').showModal();
+  picks();$('del').hidden=!id;$('gol').hidden=!g.done;$('gdn').checked=!!g.done;$('gdl').hidden=!id;$('ger').hidden=true;img=okId(g.img)?g.img:'';showImg();$('gph').hidden=!assets;clean=sig();if(!$('gd').open){$('gd').showModal();$('gd').scrollTop=0}
 }
 $('gw').onchange=picks;
 $('picks').onclick=e=>{if(e.target.tagName==='BUTTON')$('gt').value=e.target.textContent};
 const form=()=>({title:$('gt').value.trim(),who:val(),month:+$('gm').value,note:$('gn').value.trim(),memo:$('go').value.trim(),img,done:$('gdn').checked});
-$('gx').onclick=()=>$('gd').close();$('nx').onclick=()=>$('nd').close();
+let clean='';const sig=()=>JSON.stringify(form());
+const leave=()=>{const f=form(),id=edit,dirty=f.title&&sig()!==clean;$('gd').close();if(dirty)toast('ยังไม่ได้บันทึก','กลับไปบันทึก',()=>{openGoal(f,id);clean=''})};
+$('gx').onclick=leave;$('gd').oncancel=e=>{e.preventDefault();leave()};$('nx').onclick=()=>$('nd').close();
 $('gf').onsubmit=async e=>{e.preventDefault();const f=form();if(busy)return;if(!f.title)return $('gt').focus();
   const old=goals.find(g=>g.id===edit),g={at:Date.now(),...old,...f,doneAt:f.done?(old?.doneAt||Date.now()):0,id:edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
   if(await save(()=>put(g))){$('gd').close();toast(f.done&&!old?.done?'ทำได้แล้ว เก่งมาก':old?'บันทึกแล้ว':'เพิ่มแล้ว')}};
@@ -371,7 +454,7 @@ $('nf').onsubmit=async e=>{e.preventDefault();const n={a:$('na').value.trim(),b:
 
 draw();
 (async()=>{
-  const fail=()=>{if(!ready)$('bh').textContent='เปิดข้อมูลไม่ได้ ตรวจว่าอีเมลนี้มีสิทธิ์และต่อเน็ตอยู่'};
+  const fail=()=>{if(!ready)$('bh').textContent='เปิดข้อมูลไม่ได้ ตรวจรหัสบอร์ดและการต่อเน็ต'};
   window.store.use('assets').then(a=>{assets=a;if($('gd').open)$('gph').hidden=!a}).catch(()=>{});
   try{db=await window.store.use('db')}catch(e){console.error(e)}
   if(!db)return fail();
