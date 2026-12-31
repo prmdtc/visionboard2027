@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หมุดหมาย 2027</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="theme-color" content="#35234f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e02f5c' d='M12 21C5 16 2 12.500 2 8.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 10 3.500C22 12.500 19 16 12 21Z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Itim&family=Chonburi&family=Charm:wght@700&family=Kanit:wght@800&family=Abril+Fatface&family=Bowlby+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf4;--ink:#35234f;--soft:#5f4a7c;--red:#e02f5c;--line:#35234f;--a:#ffd23f;--b:#5cc4f5}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:#ff9cc6;color:var(--ink);font:16px/1.55 Mitr,'Noto Sans Thai',sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.3;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:0;background:var(--bg);padding:0 16px}
+.px,.main,.foot button,.opt label,.opt button,.add{box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
+.main{background:var(--red);color:#fff;font-weight:500}
+:focus-visible{outline:3px solid #7a2ff0;outline-offset:5px}
+canvas,svg{image-rendering:pixelated}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bd">
+<style>
+body.bd{background:#cda878}
+#board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);min-height:100dvh;overflow:hidden;font-family:Itim,Mitr,sans-serif}
+.zone{position:relative;padding:24px 14px 60px;display:flex;flex-direction:column;align-items:center}
+.zone>*{position:relative}.zone>.pap{position:absolute;inset:0;filter:drop-shadow(0 0 5px #0006)}
+.pap i{position:absolute;inset:0;background:var(--n),var(--p)}
+#za{--p:#dcb67f}#zb{--p:#9fc0c4}#zu{--p:#f7e6d6;z-index:2;margin-inline:-14px;padding-inline:26px}#zu .pap i:first-child{background:#fff;inset:0 -7px}
+#board{--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E")}
+.cut{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;line-height:1;margin:0}
+.cut span{display:inline-block;filter:drop-shadow(1px 2px 1px #0007)}
+.cut b{display:block;padding:.2em .22em .16em;font-weight:400}
+#bt{font-size:clamp(44px,5.4vw,72px);margin:6px 0 4px}#bt div{display:flex;justify-content:center;flex-basis:100%}
+.zname{background:none;font-size:44px;padding:0;margin-bottom:10px}.zname b{padding:.42em .24em .2em}
+.cal{width:118px;text-align:center;background:#fff;box-shadow:1px 3px 6px #0006;transform:rotate(-4deg);margin:14px 0 6px;font-size:15px;line-height:1.25;padding-bottom:8px;color:#3a2620}
+.cal i{display:block;font-style:normal;background:#cf3340;color:#fff;padding:3px}.cal b{display:block;font:400 42px/1.1 'Abril Fatface',serif}
+.bits{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;padding:0;margin:0;list-style:none}
+.bits li{position:relative;width:min(88%,290px);margin:6px 0 10px;transform:rotate(var(--r))}
+.bits li:nth-child(even){margin-inline-start:9%}.bits li:nth-child(odd){margin-inline-end:9%}
+#zu .bits li{width:min(94%,340px)}
+.bit{display:block;position:relative;width:100%;background:none;padding:0;text-align:center;color:#3a2620}
+.back{position:absolute;inset:-9px -12px 12px -8px;transform:rotate(var(--q))}
+.shot{position:relative;display:block;filter:drop-shadow(1px 4px 4px #0006)}
+.edge{display:block;background:#fff;padding:9px}.pola .edge{padding:12px 12px 30px}
+.edge>svg,.edge>img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.cap{position:relative;display:inline-block;max-width:96%;margin-top:-26px;background:#f3dda4;padding:7px 14px;font-size:18px;line-height:1.35;overflow-wrap:anywhere;transform:rotate(var(--q));filter:drop-shadow(1px 2px 1px #0005);clip-path:polygon(0 0,3px 14%,0 28%,3px 42%,0 56%,3px 70%,0 84%,2px 100%,100% 100%,calc(100% - 3px) 86%,100% 72%,calc(100% - 3px) 58%,100% 44%,calc(100% - 3px) 30%,100% 16%,calc(100% - 2px) 0)}
+.cap small{display:block;font-size:14px;opacity:.85}
+.tp{position:absolute;top:-12px;left:36%;width:84px;height:25px;opacity:.88;transform:rotate(-5deg);background:repeating-linear-gradient(45deg,var(--t) 0 7px,#fff8 7px 11px)}
+.stk{position:absolute;width:66px;right:-14px;top:22px;transform:rotate(12deg);filter:drop-shadow(1px 2px 1px #0005)}
+.okk{position:absolute;left:50%;top:38%;translate:-50% -50%;transform:rotate(-14deg);border:4px double #d3202f;color:#d3202f;background:#fffd;padding:4px 14px;font:800 26px/1.4 Kanit,sans-serif;border-radius:8px}
+.new{width:min(74%,190px);background:#fff;padding:12px 12px 14px;box-shadow:1px 4px 7px #0006;transform:rotate(3deg);margin-top:14px;font-size:18px;color:#3a2620}
+.new i{display:grid;place-items:center;aspect-ratio:1.25;background:#efe4d8;border:2px dashed #a98d79;margin-bottom:8px;font:400 44px/1 'Bowlby One',sans-serif;color:#8a6a55}
+.deco{display:flex;justify-content:center;align-items:end;gap:0;margin-top:auto;padding-top:26px;width:100%}
+.deco svg{width:34%;max-width:120px;filter:drop-shadow(1px 3px 2px #0005)}.deco svg:nth-child(even){transform:rotate(9deg) translateY(-14px)}.deco svg:nth-child(odd){transform:rotate(-8deg)}
+#bh{margin:0;font-size:16px;text-align:center;color:#3a2620}
+@media(max-width:640px){
+#board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"t t" "a b" "u u"}
+#zu{display:contents}#zu>.pap{display:none}.tz{grid-area:t;background:var(--n),#f7e6d6;padding:16px 10px 20px;z-index:2}.uz{grid-area:u;background:var(--n),#f3cfcb;padding:26px 18px 56px;margin-top:-10px;z-index:3;clip-path:polygon(0 7px,8% 2px,17% 9px,29% 3px,41% 8px,54% 1px,66% 8px,78% 3px,90% 9px,100% 4px,100% 100%,0 100%)}
+#za{grid-area:a}#zb{grid-area:b}.zone{padding:18px 6px 40px}
+#bt{font-size:58px}#bt .w{flex-basis:auto}.zname{font-size:36px}
+#za .bits li,#zb .bits li{width:94%;margin-inline:0}#za .cap,#zb .cap{font-size:16px;padding:6px 9px}.stk{width:46px;right:-4px;top:14px}#da,#db{flex-wrap:wrap;gap:12px 0}#da svg,#db svg{width:50%;max-width:96px}.okk{font-size:20px}}
+.tz,.uz{width:100%;display:flex;flex-direction:column;align-items:center;position:relative}
+.bd dialog{border:0;border-radius:4px;background:#fffaf0;color:#3a2620;font-family:Itim,Mitr,sans-serif;--line:#c9ab8d}
+.bd dialog :is(.main,.foot button,.opt label,.opt button){box-shadow:1px 2px 3px #0004}
+#gph{display:grid;gap:10px}#gpv{display:block;max-width:100%;max-height:190px;justify-self:center;border:8px solid #fff;box-shadow:1px 3px 6px #0005;transform:rotate(-2deg)}
+#gph .opt{margin:4px}.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--red)}
+</style>
+<div id="board">
+<div class="zone" id="za"><span class="pap"><i></i></span><button class="zname cut" id="bna"></button><ul class="bits" id="ba"></ul><button class="new" id="new-a"><i>+</i>แปะเป้าใหม่</button><div class="deco" id="da"></div></div>
+<div class="zone" id="zu"><span class="pap"><i></i><i></i></span>
+<div class="tz"><h1 class="cut" id="bt" aria-label="Vision board 2027"></h1><div class="cal" id="cal"></div><p id="bh">แตะชิ้นไหนก็ได้เพื่อใส่รูปหรือแก้ไข</p></div>
+<div class="uz"><h2 class="zname cut" id="bnu"></h2><ul class="bits" id="bu"></ul><button class="new" id="new-us"><i>+</i>แปะเป้าร่วม</button><div class="deco" id="du"></div></div></div>
+<div class="zone" id="zb"><span class="pap"><i></i></span><button class="zname cut" id="bnb"></button><ul class="bits" id="bb"></ul><button class="new" id="new-b"><i>+</i>แปะเป้าใหม่</button><div class="deco" id="db"></div></div>
+</div>
+
+<style>
+footer{background:#35234f;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 16px 90px;font-size:15px}
+footer p{margin:0;flex-basis:100%;text-align:center;overflow-wrap:anywhere}
+footer button,footer label{display:flex;align-items:center;min-height:44px;padding:0 14px;background:#fff2;color:#fff;cursor:pointer;position:relative;font-size:15px;font-weight:400}
+footer input{position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}footer label:focus-within{outline:3px solid #ffd23f}
+#login{position:fixed;inset:0;z-index:9;background:#f7e6d6;color:#3a2620;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+#login p{margin:0}#login strong{font-size:32px;font-weight:600}
+</style>
+<footer><p id="mode">บันทึกไว้ในเครื่องนี้เครื่องเดียว ยังไม่เห็นร่วมกับคนอื่น</p><button id="bkup">สำรองข้อมูล</button><label>นำเข้าข้อมูล<input type="file" id="rest" accept=".json,application/json"></label><button id="logout" hidden>ออกจากระบบ</button></footer>
+<div id="login" hidden><strong>หมุดหมาย 2027</strong><p>ลงชื่อเข้าใช้เพื่อเปิดบอร์ด</p><button class="main" id="loginb">เข้าใช้ด้วย Google</button><p id="loginm" role="alert"></p></div>
+
+<style>
+dialog{border:4px solid var(--line);background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px}
+dialog::backdrop{background:#46262f88}
+form{display:grid;gap:14px}
+label,legend{font-weight:500;font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 13px;border:3px solid var(--line);background:var(--bg);font-size:16px;font-weight:400}
+fieldset{border:0;margin:0;padding:0}
+.opt{display:flex;flex-wrap:wrap;gap:16px;margin:10px 4px 4px}
+.opt label,.opt button{position:relative;display:flex;align-items:center;min-height:44px;padding:4px 14px;background:#d9c8ff;cursor:pointer;text-align:start;font-size:15px}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;height:100%}
+.opt label:has(:checked){background:var(--a);font-weight:500}.opt label:has(:focus-visible){outline:3px solid #7a2ff0;outline-offset:2px}
+#ideas p{margin:0;font-size:15px;color:var(--soft)}
+.foot{display:flex;gap:18px;padding:6px 4px 4px;justify-content:flex-end;flex-wrap:wrap}#del{margin-inline-end:auto;background:#ffb3b3}
+
+#toast{position:fixed;inset:auto 0 18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:6px 10px 6px 18px;display:flex;align-items:center;gap:10px;min-height:48px;z-index:5}
+#toast button{background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600;padding-inline:10px;flex:none}
+</style>
+<dialog id="gd" aria-labelledby="gh"><form id="gf">
+<h2 id="gh">เพิ่มเป้าหมาย</h2>
+<label>อยากเห็นหรืออยากลองอะไร<input id="gt" maxlength="120" required autocomplete="off"></label>
+<div id="gph" hidden><img id="gpv" alt="รูปที่เลือก" hidden><div class="opt"><label>เลือกรูป<input type="file" id="gfi" accept="image/*"></label><button type="button" id="gpx" hidden>เอารูปออก</button></div></div>
+<div id="ideas"><p>หรือหยิบไอเดียไปใช้</p><div class="opt" id="picks"></div></div>
+<fieldset><legend>เป็นเป้าของใคร</legend><div class="opt" id="gw"></div></fieldset>
+<label>อยากให้เกิดขึ้นเดือนไหน<select id="gm"></select></label>
+<label>โน้ต<textarea id="gn" rows="2" maxlength="500"></textarea></label>
+<label class="ck" id="gdl"><input type="checkbox" id="gdn">ทำสำเร็จแล้ว</label>
+<label id="gol">วันนั้นเป็นยังไงบ้าง<textarea id="go" rows="3" maxlength="1000" placeholder="เก็บความทรงจำไว้ตรงนี้"></textarea></label>
+<div class="foot"><button type="button" id="del">ลบ</button><button type="button" id="gx">ปิด</button><button class="main" id="gsv">บันทึก</button></div>
+<p id="ger" role="alert" hidden></p>
+</form></dialog>
+<dialog id="nd" aria-labelledby="nh"><form id="nf">
+<h2 id="nh">ตั้งชื่อแต่ละฝั่ง</h2>
+<label>ฝั่งซ้าย<input id="na" maxlength="20" autocomplete="off" placeholder="ปั๊ก"></label>
+<label>ฝั่งขวา<input id="nb" maxlength="20" autocomplete="off" placeholder="บ้ท"></label>
+<div class="foot"><button type="button" id="nx">ปิด</button><button class="main">บันทึก</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tb"></button></div>
+
+<script>
+// วางค่า firebaseConfig จาก Firebase Console แทน null ด้านล่าง
+// ค่าชุดนี้เปิดเผยได้ ไม่ใช่รหัสผ่าน คนที่เข้าดูได้ถูกกำหนดใน firestore.rules
+// ถ้ายังเป็น null หน้าเว็บจะเก็บข้อมูลไว้ในเครื่องนี้เครื่องเดียว
+window.FIREBASE_CONFIG = null;
+
+/* ตัวอย่าง
+window.FIREBASE_CONFIG = {
+  apiKey: "...",
+  authDomain: "ชื่อโปรเจกต์.firebaseapp.com",
+  projectId: "ชื่อโปรเจกต์",
+  appId: "..."
+};
+*/
+</script>
+<script>
+// ที่เก็บข้อมูล: ใช้ Firebase ถ้าตั้งค่าใน config.js แล้ว ไม่งั้นเก็บใน localStorage ของเครื่องนี้
+(() => {
+  const cfg = window.FIREBASE_CONFIG;
+  const FB = 'https://www.gstatic.com/firebasejs/12.4.0/';
+  const urls = new Map();       // id ของรูป -> data URL
+  const asked = new Set();
+  let back;                     // ตัวเก็บข้อมูลที่ใช้จริง
+  const $ = i => document.getElementById(i);
+  const changed = () => dispatchEvent(new Event('photo'));
+
+  function local() {
+    const KEY = 'vision-board-2027', subs = new Set();
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const write = d => { localStorage.setItem(KEY, JSON.stringify(d)); subs.forEach(f => f()); };
+    addEventListener('storage', e => { if (e.key === KEY) subs.forEach(f => f()); });
+    const watch = f => { subs.add(f); f(); return () => subs.delete(f); };
+    return {
+      get: async p => read()[p],
+      set: async (p, v) => write({ ...read(), [p]: v }),
+      update: async (p, v) => { const d = read(); if (!d[p]) throw Error('missing'); write({ ...d, [p]: { ...d[p], ...v } }); },
+      del: async p => { const d = read(); delete d[p]; write(d); },
+      doc: (p, f) => watch(() => f(read()[p])),
+      list: (c, f) => watch(() => f(Object.entries(read()).filter(([k]) => k.startsWith(c + '/')).map(([k, v]) => [k.slice(c.length + 1), v]), false)),
+    };
+  }
+
+  async function cloud() {
+    const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(`${FB}firebase-${n}.js`)));
+    const app = A.initializeApp(cfg), auth = U.getAuth(app);
+    const user = await new Promise(ok => {
+      U.onAuthStateChanged(auth, u => { $('login').hidden = !!u; if (u) ok(u); });
+      $('loginb').onclick = async () => {
+        $('loginm').textContent = '';
+        try { await U.signInWithPopup(auth, new U.GoogleAuthProvider()); }
+        catch (e) { console.error(e); $('loginm').textContent = e.code === 'auth/unauthorized-domain' ? 'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)' : 'ลงชื่อเข้าใช้ไม่สำเร็จ ถ้าเปิดจาก LINE ให้เปิดใน Safari หรือ Chrome แทน'; }
+      };
+    });
+    $('mode').textContent = `ลงชื่อเข้าใช้: ${user.email}`;
+    $('logout').hidden = false;
+    $('logout').onclick = async () => { await U.signOut(auth); location.reload(); };
+    const db = F.getFirestore(app), ref = p => F.doc(db, 'boards/main/' + p);
+    return {
+      get: async p => { const s = await F.getDoc(ref(p)); return s.exists() ? s.data() : undefined; },
+      set: (p, v) => F.setDoc(ref(p), v),
+      update: (p, v) => F.updateDoc(ref(p), v),
+      del: p => F.deleteDoc(ref(p)),
+      doc: (p, f, no) => F.onSnapshot(ref(p), s => f(s.exists() ? s.data() : undefined), no),
+      list: (c, f, no) => F.onSnapshot(F.collection(db, 'boards/main/' + c), { includeMetadataChanges: true }, s => f(s.docs.map(d => [d.id, d.data()]), s.metadata.fromCache), no),
+    };
+  }
+
+  const ready = (async () => { back = cfg ? await cloud() : local(); return back; })();
+
+  const db = {
+    doc: p => ({
+      set: v => back.set(p, v), update: v => back.update(p, v), delete: () => back.del(p),
+      onSnapshot: (f, no) => back.doc(p, v => f({ exists: v !== undefined, data: () => v }), no),
+    }),
+    collection: c => ({ onSnapshot: (f, no) => back.list(c, (rows, fromCache) => f({ docs: rows.map(([id, v]) => ({ id, data: () => v })), metadata: { fromCache } }), no) }),
+  };
+
+  // รูปเก็บเป็นข้อความในเอกสารเดียว จึงย่อให้ไม่เกินขนาดที่ Firestore รับได้
+  const LIMIT = cfg ? 700000 : 250000;
+  async function encode(blob) {
+    const u = URL.createObjectURL(blob);
+    try {
+      const i = new Image(); i.src = u; await i.decode();
+      for (let side = 1000, q = .82; ; side *= .82, q = Math.max(.6, q - .05)) {
+        const k = Math.min(1, side / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, i.naturalWidth * k | 0); c.height = Math.max(1, i.naturalHeight * k | 0);
+        c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', q);
+        if (d.length < LIMIT || side < 200) return d;
+      }
+    } finally { URL.revokeObjectURL(u); }
+  }
+  const okImg = d => typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d);
+  const assets = {
+    async upload(blob) {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), data = await encode(blob);
+      try { await back.set('photos/' + id, { data }); }
+      catch (e) { throw e.name === 'QuotaExceededError' ? Object.assign(e, { code: 22, full: true }) : e; }
+      urls.set(id, data); return { id };
+    },
+  };
+
+  window.store = {
+    use: async n => { await ready; return n === 'db' ? db : n === 'assets' ? assets : null; },
+    photo(id) {
+      if (urls.has(id)) return urls.get(id);
+      if (!asked.has(id)) { asked.add(id); ready.then(b => b.get('photos/' + id)).then(v => { if (okImg(v?.data)) { urls.set(id, v.data); changed(); } }).catch(e => { console.error(e); asked.delete(id); }); }
+      return '';
+    },
+    async backup(goals, names) {
+      const photos = {};
+      for (const g of goals) if (g.img) { const v = await back.get('photos/' + g.img); if (okImg(v?.data)) photos[g.img] = v.data; }
+      return { version: 1, names, goals, photos };
+    },
+    // เพิ่มเฉพาะรายการที่ยังไม่มี ไม่เขียนทับของเดิม
+    async restore(d, goals, names) {
+      if (d?.version !== 1 || !Array.isArray(d.goals)) throw Error('format');
+      const have = new Set(goals.map(g => g.id)), T = (v, n) => String(v ?? '').slice(0, n); let n = 0;
+      for (const g of d.goals) {
+        if (!/^[\w-]{1,80}$/.test(g?.id) || !g.title || have.has(g.id)) continue;
+        if (g.img && okImg(d.photos?.[g.img]) && /^[\w-]{8,80}$/.test(g.img)) await back.set('photos/' + g.img, { data: d.photos[g.img] });
+        await back.set('goals/' + g.id, { title: T(g.title, 120), who: ['a', 'us', 'b'].includes(g.who) ? g.who : 'us', month: Math.min(12, Math.max(0, g.month | 0)), note: T(g.note, 500), memo: T(g.memo, 1000), img: T(g.img, 80), done: !!g.done, doneAt: +g.doneAt || 0, at: +g.at || Date.now() });
+        n++;
+      }
+      if (!names.a && !names.b && d.names) await back.set('settings/names', { a: T(d.names.a, 20), b: T(d.names.b, 20) });
+      return n;
+    },
+  };
+  ready.catch(e => { console.error(e); $('mode').textContent = 'เชื่อมต่อ Firebase ไม่ได้ ตรวจค่าใน config.js'; });
+})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ML=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const SOLO=['ไปเที่ยวคนเดียวสักครั้ง','เห็นทะเลหมอกด้วยตาตัวเอง','ลองปั้นเซรามิก','อ่านหนังสือให้จบ 6 เล่ม','ไปดูคอนเสิร์ตวงที่ชอบ','ลองเรียนอะไรใหม่หนึ่งคลาส','ลองทำเมนูที่ไม่เคยทำ','ลองวันไม่แตะมือถือทั้งวัน'];
+const DUO=['ตื่นไปดูพระอาทิตย์ขึ้นด้วยกัน','ไปจังหวัดที่ยังไม่เคยไปทั้งคู่','นั่งรถไฟเที่ยวแบบไม่รีบ','เก็บเงินเที่ยวก้อนแรกด้วยกัน','อัดรูปของปีนี้ทำเป็นอัลบั้ม','เขียนจดหมายถึงกันไว้เปิดสิ้นปี','ดูฝนดาวตกสักครั้ง','ลองทำอาหารด้วยกันเดือนละจาน'];
+const COL={a:'a',us:'u',b:'b'};
+let db=null,ready=false,goals=[],names={},edit=null,undo=null,tmr;
+const nm=w=>w==='us'?'เป้าร่วม':w==='b'?(names.b||'บ้ท'):(names.a||'ปั๊ก');
+const side=g=>COL[g.who]?g.who:'us';
+
+function toast(t,b,f){clearTimeout(tmr);$('tt').textContent=t;$('tb').hidden=!b;$('tb').textContent=b||'';undo=f;$('toast').hidden=false;tmr=setTimeout(()=>$('toast').hidden=true,7000)}
+$('tb').onclick=()=>{$('toast').hidden=true;undo?.()};
+async function save(f){
+  if(!db||!ready){toast('ยังเชื่อมที่เก็บข้อมูลไม่ได้ ลองเปิดหน้านี้ใหม่นะ');return false}
+  try{await f();return true}catch(e){console.error(e);toast('บันทึกไม่ได้ ตรวจว่าอีเมลนี้มีสิทธิ์และต่อเน็ตอยู่');return false}
+}
+const put=g=>{const{id,...d}=g;return db.doc('goals/'+id).set(d)};
+
+const draw=()=>board();
+/* ---------- cut-and-paste board ---------- */
+const rnd=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}};
+const torn=(R,m=5,n=13)=>{const o=[],j=()=>(R()*m).toFixed(1)+'px';for(let i=0;i<n;i++)o.push(`${(i/n*100).toFixed(1)}% ${j()}`);for(let i=0;i<n;i++)o.push(`calc(100% - ${j()}) ${(i/n*100).toFixed(1)}%`);for(let i=n;i>0;i--)o.push(`${(i/n*100).toFixed(1)}% calc(100% - ${j()})`);for(let i=n;i>0;i--)o.push(`${j()} ${(i/n*100).toFixed(1)}%`);return`polygon(${o.join()})`};
+const INKS=[['#2b2a6b','#f7d9e3'],['#fff','#d8434e'],['#1f1a17','#f4c64f'],['#fff','#2f7d6b'],['#c22f55','#fff7ea'],['#fff','#e87f3a'],['#1f1a17','#a9cfe6'],['#fff','#6a4a9c'],['#1f1a17','#fff']];
+const PATS=['','radial-gradient(#fff8 18%,#0000 20%) 0 0/12px 12px,','repeating-linear-gradient(90deg,#fff4 0 5px,#0000 5px 11px),','','repeating-linear-gradient(45deg,#0001 0 4px,#0000 4px 9px),'];
+const FT=["Chonburi","'Bowlby One',Kanit","'Abril Fatface',Chonburi","Kanit","Mitr"];
+const seg=t=>window.Intl?.Segmenter?[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(t)].map(x=>x.segment):t.match(/[^\u0e31\u0e34-\u0e3a\u0e47-\u0e4e][\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]*/g)||[t];
+const ransom=(t,key=t)=>{const R=rnd(key);let last=-1;return seg(t).map(c=>{if(!c.trim())return'<span>&nbsp;</span>';let i=R()*9|0;if(i===last)i=(i+1)%9;last=i;return`<span style="transform:rotate(${(R()*14-7).toFixed(1)}deg) translateY(${(R()*8-4).toFixed(1)}px)"><b style="color:${INKS[i][0]};background:${PATS[R()*5|0]}${INKS[i][1]};font-family:${FT[R()*5|0]},sans-serif;clip-path:${torn(R,4,5)}">${esc(c)}</b></span>`}).join('')};
+const SC=['repeating-linear-gradient(#0000 0 9px,#8a7a6a99 9px 10px) 0 4px/86% 100% no-repeat,#f3ead9','linear-gradient(#7fa8c955 1px,#0000 1px) 0 0/13px 13px,linear-gradient(90deg,#7fa8c955 1px,#0000 1px) 0 0/13px 13px,#fbfaf3','linear-gradient(#d8434e66 50%,#0000 0) 0 0/22px 22px,linear-gradient(90deg,#d8434e66 50%,#0000 0) 0 0/22px 22px,#fff','radial-gradient(#fff 22%,#0000 24%) 0 0/16px 16px,#e994ac','repeating-linear-gradient(90deg,#2f7d6b 0 9px,#e8f0dc 9px 18px)','#b98a55','radial-gradient(#d8434e 18%,#0000 20%) 0 0/14px 14px,#f8dd8f'];
+const TAPE=['#e994ac','#7db8a8','#e8a33d','#8fb3dd'];
+const pal=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k}) rotate(-14)"><path d="M0 0q34-10 70 0 8 5 0 9-36 8-70 1-6-5 0-10Z" fill="#fff"/><path d="M26 2 8-26h9l28 27ZM27 8 14 30h8l22-22Z" fill="#dbe6f0"/><path d="M2 1-7-15h8L12 0Z" fill="#d8434e"/><path d="M4 9q34 8 68-1-34 9-68 1Z" fill="#9fb4c8"/></g>`;
+const S=(a,b)=>`<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="${a}"/>${b}</svg>`;
+const ART={
+china:S('#f79b62',`<circle cx="146" cy="52" r="27" fill="#ffe3a0"/><path d="M0 96 40 58l30 28 38-42 44 46 48-30v100H0Z" fill="#c8606a"/><path d="M0 122q40-34 82-14t118-22v74H0Z" fill="#6f7f4b"/><path d="M-5 150Q40 104 92 124t113-34v14Q150 128 95 140T-5 172Z" fill="#e7cda0"/><path d="M-5 150Q40 104 92 124t113-34" fill="none" stroke="#a97c52" stroke-width="5" stroke-dasharray="6 4"/><path d="M66 98h30v34H66Zm-4-8h38v10H62Z" fill="#d9b680"/><path d="M62 88h7v6h-7Zm15 0h8v6h-8Zm16 0h7v6h-7ZM76 112q5-7 10 0v20H76Z" fill="#8a5f3e"/><g fill="#b3262f"><path d="M22 60q18-2 22-14 4 12 22 14l-6 6H28Z"/><path d="M18 80q20-2 26-13 6 11 26 13l-7 6H25Z"/></g><path d="M31 66h26v8H31Zm-2 20h30v34H29Z" fill="#f2c879"/><path d="M39 98q5-8 10 0v22H39Z" fill="#7d2a2a"/>${pal(98,34,.8)}`),
+trip:S('#7cc6e8',`<circle cx="42" cy="38" r="20" fill="#ffe08a"/><path d="M0 98q50-12 100 0t100 0v62H0Z" fill="#2a8fa8"/><path d="M0 112q50-12 100 0t100 0" fill="none" stroke="#bfeaf0" stroke-width="4"/><path d="M0 134q90-26 200 4v22H0Z" fill="#f5d7a0"/><path d="M150 140q4-40-10-66" fill="none" stroke="#8a5a3a" stroke-width="7"/><path d="M140 76q-30-18-46 6 26-10 46-6Zm0 0q-10-32-38-26 26 6 38 26Zm0 0q8-34 36-24-24 4-36 24Zm0 0q32-14 44 12-24-14-44-12Z" fill="#2f8f5b"/><rect x="34" y="112" width="42" height="32" rx="4" fill="#d8434e"/><path d="M46 112v-9h18v9M34 124h42" fill="none" stroke="#7d2430" stroke-width="4"/>${pal(76,36,.85)}`),
+book:S('#d9896b',`<path d="M0 0h200v64H0Z" fill="#f3c9a0"/><path d="M118 0h66v64h-66Z" fill="#bfe0ea"/><path d="M151 0v64M118 32h66" stroke="#fff" stroke-width="6"/><path d="M0 128h200v32H0Z" fill="#7a4a34"/><rect x="32" y="108" width="104" height="20" rx="3" fill="#2f7d6b"/><rect x="42" y="88" width="92" height="20" rx="3" fill="#f0b63f"/><rect x="28" y="68" width="98" height="20" rx="3" fill="#c93a4d"/><path d="M112 72h14v12h-14Zm8 20h14v12h-14Zm2 20h14v12h-14Z" fill="#fff5e0"/><path d="M36 64q20-18 42-4 22-14 42 4V40q-20-16-42-2-22-14-42 2Z" fill="#fff8ea"/><path d="M78 38v22M46 46q14-7 24 0m-24 8q14-7 24 0m18-8q12-7 24 0m-24 8q12-7 24 0" fill="none" stroke="#b79c84" stroke-width="2"/><path d="M150 98h30v20q0 10-15 10t-15-10Z" fill="#fff"/><path d="M180 104q12 0 10 9t-12 6" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="165" cy="98" rx="15" ry="4" fill="#7a4a34"/><path d="M160 88q-6-8 0-14m10 14q-6-8 0-14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`),
+wear:S('#f2b8c4',`<path d="M0 126h200v34H0Z" fill="#c98a6a"/><path d="M24 24h152M32 24v112m136-112v112" stroke="#5a3a34" stroke-width="5"/><g fill="none" stroke="#5a3a34" stroke-width="3"><path d="M58 24v8m42-8v8m42-8v8"/></g><path d="M48 34h20l5 22-6 2 13 48H36l13-48-6-2Z" fill="#c93a4d"/><path d="M43 74h30M39 90h38" stroke="#ffd7a0" stroke-width="4"/><path d="M86 34h9l5 7 5-7h9l14 15-9 9-3-3v44H84V55l-3 3-9-9Z" fill="#2f6f9c"/><path d="M100 41v58" stroke="#fff" stroke-width="2"/><path d="M130 34h24l3 28h-30Z" fill="#fff5e0"/><path d="M127 62h30l8 50h-46Z" fill="#e8a33d"/><path d="M134 64l-6 46m15-46v46m8-46 6 46" stroke="#b6741f" stroke-width="2"/><path d="M52 134q0-12 12-10 8 8 22 8v8H52Zm40 0q0-12 12-10 8 8 22 8v8H92Z" fill="#fff"/><path d="M52 138h34v5H52Zm40 0h34v5H92Z" fill="#d8434e"/>`),
+food:S('#f5d27a',`<circle cx="100" cy="86" r="66" fill="#d8434e"/><circle cx="100" cy="86" r="56" fill="#fff8ea"/><circle cx="100" cy="86" r="44" fill="#e9a35b"/><path d="M68 84q14-18 28 0t28 0 14 4M66 98q14-14 28 0t28 0 14 2" fill="none" stroke="#fff0b8" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="66" r="13" fill="#fff"/><circle cx="84" cy="66" r="7" fill="#f59a23"/><path d="M112 54h22v24h-22Z" fill="#2c4a3a"/><path d="M150 16 116 66m46-46-36 50" stroke="#6b3e2a" stroke-width="5" stroke-linecap="round"/>`),
+fit:S('#8fd0c2',`<circle cx="156" cy="36" r="20" fill="#ffe08a"/><path d="M0 104 52 44l34 38 30-26 84 60v44H0Z" fill="#3f8f7a"/><path d="m52 44-16 19 12-4 8 8 10-9Z" fill="#fff"/><path d="M0 160Q96 134 84 108t116 6v46Z" fill="#c95f3f"/><path d="M36 160Q128 134 108 114t92 14" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><path d="M42 114q0-22 14-18 16 18 48 20 10 3 8 16H42Z" fill="#fff"/><path d="M42 126h71v9H42Z" fill="#d8434e"/><path d="m66 104 8-6m0 13 8-6" stroke="#2b2a6b" stroke-width="3"/>`),
+music:S('#4a2f6e',`<path d="M30 0-20 160H60ZM100 0 60 160h80ZM170 0l-30 160h90Z" fill="#f59ac0" opacity=".45"/><path d="M0 128h200v32H0Z" fill="#241436"/><g transform="translate(104 74) rotate(28)"><path d="M-5-66H5v62H-5Z" fill="#7a4a34"/><path d="M-9-78H9v15H-9Z" fill="#3a2620"/><path d="M0-14q22-8 20 10-4 9 4 16 10 26-24 26t-24-26q8-7 4-16-2-18 20-10Z" fill="#e8893a"/><circle cy="7" r="8" fill="#3a2620"/><path d="M-10 25h20" stroke="#3a2620" stroke-width="4"/></g><path d="M34 50v26m0-26 18-5v26" stroke="#ffe08a" stroke-width="4" fill="none"/><g fill="#ffe08a"><circle cx="30" cy="77" r="6"/><circle cx="48" cy="72" r="6"/></g><path d="M0 160q8-22 18-4 10-24 22 0 8-20 20 0 10-26 24 0 8-18 20 0 10-24 22 0 10-20 22 0 8-24 22 0 10-16 30 0v10H0Z" fill="#120a1e"/>`),
+money:S('#a9d3a0',`<path d="M0 126h200v34H0Z" fill="#e994ac"/><path d="M44 84q4-38 52-38 50 0 54 38 0 20-14 30v18h-16v-10H76v10H60v-18Q44 104 44 84Z" fill="#f4a9ba"/><path d="m122 50 18-12 2 24Z" fill="#e57f98"/><ellipse cx="152" cy="86" rx="11" ry="13" fill="#e57f98"/><circle cx="126" cy="74" r="4" fill="#3a2620"/><path d="M80 52h30" stroke="#a84d64" stroke-width="5" stroke-linecap="round"/><g stroke="#b6741f" stroke-width="3" fill="#ffd45c"><circle cx="95" cy="26" r="14"/><ellipse cx="30" cy="132" rx="17" ry="6"/><ellipse cx="30" cy="124" rx="17" ry="6"/><ellipse cx="30" cy="116" rx="17" ry="6"/></g>`),
+learn:S('#89b4d8',`<path d="M0 130h200v30H0Z" fill="#8a5a3a"/><rect x="22" y="18" width="156" height="92" fill="#2f6b52" stroke="#c99a62" stroke-width="7"/><path d="M40 40h40M40 54h28" stroke="#e8f3e6" stroke-width="4" stroke-linecap="round"/><path d="m106 48 52 18-52 20-52-20Z" fill="#241436"/><path d="M78 78v22q28 16 56 0V78l-28 11Z" fill="#3a2458"/><path d="M106 66 148 74v26" fill="none" stroke="#ffd45c" stroke-width="4"/><circle cx="148" cy="104" r="6" fill="#ffd45c"/>`),
+craft:S('#efc9a2',`<path d="M0 126h200v34H0Z" fill="#8f5a40"/><path d="M34 126q-20-34 8-56-4-12 0-18h28q4 6 0 18 28 22 8 56Z" fill="#2f7d8c"/><path d="M29 88q28 12 54 0M28 102q28 12 56 0" fill="none" stroke="#f3ead9" stroke-width="5"/><path d="M56 52q-8-26-22-32m22 32q0-22 6-38m-6 38q8-18 22-24" stroke="#4f7d43" stroke-width="3" fill="none"/><g fill="#d8434e"><circle cx="34" cy="20" r="8"/><circle cx="62" cy="14" r="9"/><circle cx="78" cy="28" r="7"/></g><path d="M112 126V84h44v42Z" fill="#e8a33d"/><path d="M122 84l-8-44m20 44V30m12 54 10-46" stroke="#5a3a34" stroke-width="5"/><path d="M110 40l-2-16 12 12Zm19-10 5-18 5 18Zm23 8 10-12 1 16Z" fill="#c93a4d"/>`),
+shop:S('#f6c7b3',`<path d="M0 132h200v28H0Z" fill="#a8b98a"/><rect x="34" y="58" width="132" height="78" fill="#fff5e0"/><path d="M26 34h148l10 28H16Z" fill="#3f8f5b"/><path d="M47 34h21l-4 28H40Zm42 0h22v28H87Zm43 0h21l7 28h-24Z" fill="#fff"/><rect x="48" y="76" width="56" height="38" fill="#a9d6de"/><rect x="118" y="76" width="32" height="60" fill="#8a5a3a"/><path d="M62 94h24v12q0 8-12 8t-12-8Z" fill="#fff"/><ellipse cx="74" cy="94" rx="12" ry="4" fill="#7fae4a"/>`),
+star:S('#f2a65a',`${[...Array(12)].map((_,i)=>`<path d="M100 84 84-90h32Z" fill="#f9cf7a" transform="rotate(${i*30} 100 84)"/>`).join('')}<circle cx="100" cy="84" r="44" fill="#fff5e0"/><path d="M100 118C66 94 64 60 86 58q10 0 14 12 4-12 14-12c22 2 20 36-14 60Z" fill="#d8434e"/><path d="M0 146q50-18 100 0t100 0v14H0Z" fill="#c95f7a"/>`)};
+const KEYS=[['china',/จีน|china|ปักกิ่ง|เซี่ยงไฮ้|เฉิงตู|ฉงชิ่ง/i],['wear',/แต่งตัว|เสื้อ|ชุด|แฟชั่น|ทรงผม|ทำผม/],['book',/หนังสือ|อ่าน|นิยาย|จดหมาย/],['shop',/เปิดร้าน|ร้าน|มัจฉะ|คาเฟ่|ธุรกิจ/],['music',/คอนเสิร์ต|ดนตรี|เพลง|กีตาร์|เปียโน/],['fit',/วิ่ง|ออกกำลัง|ฟิตเนส|สุขภาพ|ว่ายน้ำ|ปีน|เดินป่า|ภูเขา|ดอย|ทะเลหมอก/],['money',/เงิน|ออม|ลงทุน|บ้าน|รถยนต์/],['learn',/เรียน|จบ|สอบ|ภาษา|ป\.โท|คลาส|งาน/],['food',/กิน|อาหาร|ทำเมนู|เมนู|ขนม/],['craft',/ปั้น|เซรามิก|วาด|ศิลปะ|งานฝีมือ|ทำมือ/],['trip',/เที่ยว|ทะเล|ต่างประเทศ|จังหวัด|รถไฟ|บิน|ญี่ปุ่น|เกาหลี|เกาะ/]];
+const art=t=>ART[KEYS.find(k=>k[1].test(t))?.[0]||'star'];
+const D=(v,b)=>`<svg viewBox="${v}" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round">${b}</g>${b}</svg>`;
+const STK=[
+D('-6 -6 112 112',`${[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="24" rx="17" ry="24" fill="#ee7f9d" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="13" fill="#ffd45c"/>`),
+D('-6 -6 112 92',`<path d="M50 34Q30-6 6 8q-6 24 20 32Q8 52 20 72q22 4 30-28 8 32 30 28 12-20-6-32 26-8 20-32Q70-6 50 34Z" fill="#4aa39a"/><path d="M47 22h6v46h-6Z" fill="#3a2620"/>`),
+D('-6 -6 112 92',`<path d="M6 20h22l8-12h28l8 12h22v56H6Z" fill="#3a2620"/><circle cx="50" cy="46" r="21" fill="#c9b8a0"/><circle cx="50" cy="46" r="13" fill="#2b4a6b"/><path d="M76 26h10v7H76Z" fill="#ffd45c"/>`),
+D('-6 -6 112 112',`<path d="M50 96C6 64 0 30 24 16 38 9 48 18 50 30 52 18 62 9 76 16c24 14 18 48-26 80Z" fill="#cf3340"/>`),
+D('-6 -6 112 112',`<path d="m50 4 13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3Z" fill="#f4bd3c"/>`),
+D('-6 -6 112 112',`<path d="M10 44h80q-2 44-40 46Q12 88 10 44Z" fill="#5a4a42"/><ellipse cx="50" cy="44" rx="40" ry="14" fill="#8dbb4d"/><path d="M32 42q18-8 34 2" stroke="#cfe59a" fill="none"/>`)];
+const okId=v=>typeof v==='string'&&/^[\w-]{8,80}$/.test(v);
+const piece=(g,i)=>{const R=rnd(g.id),n=()=>R(),p=okId(g.img)&&window.store.photo(g.img),po=i%3===1,ar=['4/3','1/1','5/4'][n()*3|0],tr=torn(R,6,15),bk=SC[n()*7|0],b2=torn(R,7,12);
+  return`<li class="${po?'pola':''}" style="--r:${(n()*8-4).toFixed(1)}deg;--q:${(n()*8-4).toFixed(1)}deg;--ar:${ar};--t:${TAPE[n()*4|0]}"><button class="bit" data-id="${esc(g.id)}"><span class="back" style="background:${bk};clip-path:${b2}"></span><span class="shot"><span class="edge" style="${po?'':`clip-path:${tr}`}">${p?`<img src="${p}" alt="" data-t="${esc(g.title)}">`:art(g.title)}</span></span><span class="tp"></span><span class="cap">${esc(g.title)}${ML[g.month-1]?`<small>${ML[g.month-1]}</small>`:''}</span><span class="stk">${STK[n()*6|0]}</span>${g.done?'<span class="okk">สำเร็จ</span>':''}</button></li>`};
+const put1=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+function board(){
+  for(const[k,w]of[['a','a'],['u','us'],['b','b']]){
+    put1('bn'+k,ransom(nm(w),nm(w)+'x'));
+    const L=goals.filter(g=>side(g)===w).sort((x,y)=>(x.at||0)-(y.at||0));put1('b'+k,L.map(piece).join(''));
+  }
+  const n=new Date(),y=n.getFullYear(),e=y<2027?new Date(2027,0,1):new Date(2028,0,1),d=Math.max(0,Math.round((e-new Date(y,n.getMonth(),n.getDate()))/864e5));
+  put1('cal',y>2027?'<i>2027</i><b>ครบปี</b>':`<i>${y<2027?'อีก':'ปีนี้เหลือ'}</i><b>${d}</b>วัน${y<2027?'จะถึง 2027':''}`);
+}
+$('bt').innerHTML=`<div class="w">${ransom('Vision','v7')}</div><div class="w">${ransom('board','b3')}</div><div>${ransom('2027','y9')}</div>`;
+[['da',[0,5,1]],['du',[2,0,4]],['db',[1,3,2]]].forEach(([k,v])=>$(k).innerHTML=v.map(i=>STK[i]).join(''));
+document.querySelectorAll('.pap i').forEach((e,i)=>{if(e.parentNode.parentNode.id==='zu')e.style.clipPath=torn(rnd('p'+i),9,34)});
+$('board').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.outerHTML=art(e.target.dataset.t||'')},true);
+$('board').onclick=e=>{const b=e.target.closest('.bit'),g=b&&goals.find(g=>g.id===b.dataset.id);if(g)openGoal(g)};
+for(const w of['a','us','b'])$('new-'+w).onclick=()=>openGoal({who:w});
+$('bna').onclick=$('bnb').onclick=()=>{$('na').value=nm('a');$('nb').value=nm('b');$('nd').showModal()};
+
+addEventListener('photo',()=>{board();if($('gd').open)showImg()});
+$('bkup').onclick=async()=>{if(!ready)return toast('ข้อมูลยังโหลดไม่เสร็จ');try{const d=await window.store.backup(goals,names),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='goals-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}catch(e){console.error(e);toast('สำรองข้อมูลไม่ได้')}};
+$('rest').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!ready)return toast('ข้อมูลยังโหลดไม่เสร็จ');try{const n=await window.store.restore(JSON.parse(await f.text()),goals,names);toast(n?`นำเข้าแล้ว ${n} เป้า`:'เป้าในไฟล์นี้มีอยู่แล้ว')}catch(x){console.error(x);toast('นำเข้าไม่ได้ ตรวจว่าเป็นไฟล์สำรองจากหน้านี้')}};
+
+/* photos */
+let assets=null,img='',busy=false;
+const showImg=()=>{$('gpv').hidden=$('gpx').hidden=!img;if(img)$('gpv').src=window.store.photo(img);else $('gpv').removeAttribute('src')};
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k|0);c.height=Math.max(1,i.naturalHeight*k|0);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/jpeg',.86))}finally{URL.revokeObjectURL(u)}}
+$('gfi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!assets||busy)return;const was=edit;busy=true;$('gsv').disabled=true;$('gsv').textContent='กำลังใส่รูป…';
+  try{const b=await shrink(f),a=await assets.upload(b);if($('gd').open&&edit===was){img=a.id;showImg()}}catch(x){console.error(x);$('ger').textContent=x?.full?'ที่เก็บรูปเต็มแล้ว':'ใส่รูปนี้ไม่ได้ ลองรูปอื่นหรือลองใหม่อีกครั้ง';$('ger').hidden=false}
+  busy=false;$('gsv').disabled=false;$('gsv').textContent='บันทึก'};
+$('gpx').onclick=()=>{img='';showImg()};
+$('gdn').onchange=()=>$('gol').hidden=!$('gdn').checked;
+
+const val=()=>document.querySelector('input[name=w]:checked')?.value||'us';
+$('gm').innerHTML='<option value="0">เดือนไหนก็ได้</option>'+ML.map((m,i)=>`<option value="${i+1}">${m} 2027</option>`).join('');
+function picks(){const has=new Set(goals.map(g=>g.title));$('picks').innerHTML=(val()==='us'?DUO:SOLO).filter(x=>!has.has(x)).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>`<button type="button">${x[1]}</button>`).join('');$('ideas').hidden=!!edit||!$('picks').children.length}
+function openGoal(g,id=g?.id||null){
+  edit=id;
+  $('gh').textContent=id?'แก้ไขเป้าหมาย':'เพิ่มเป้าหมาย';$('gt').value=g.title||'';$('gn').value=g.note||'';$('go').value=g.memo||'';$('gm').value=g.month||0;
+  $('gw').innerHTML=['a','us','b'].map(k=>`<label><input type="radio" name="w" id="w-${k}" value="${k}" ${k===side(g)?'checked':''}>${esc(nm(k))}</label>`).join('');
+  picks();$('del').hidden=!id;$('gol').hidden=!g.done;$('gdn').checked=!!g.done;$('gdl').hidden=!id;$('ger').hidden=true;img=okId(g.img)?g.img:'';showImg();$('gph').hidden=!assets;if(!$('gd').open)$('gd').showModal();
+}
+$('gw').onchange=picks;
+$('picks').onclick=e=>{if(e.target.tagName==='BUTTON')$('gt').value=e.target.textContent};
+const form=()=>({title:$('gt').value.trim(),who:val(),month:+$('gm').value,note:$('gn').value.trim(),memo:$('go').value.trim(),img,done:$('gdn').checked});
+$('gx').onclick=()=>$('gd').close();$('nx').onclick=()=>$('nd').close();
+$('gf').onsubmit=async e=>{e.preventDefault();const f=form();if(busy)return;if(!f.title)return $('gt').focus();
+  const old=goals.find(g=>g.id===edit),g={at:Date.now(),...old,...f,doneAt:f.done?(old?.doneAt||Date.now()):0,id:edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+  if(await save(()=>put(g))){$('gd').close();toast(f.done&&!old?.done?'ทำได้แล้ว เก่งมาก':old?'บันทึกแล้ว':'เพิ่มแล้ว')}};
+$('del').onclick=async()=>{const g=goals.find(g=>g.id===edit);if(!g)return $('gd').close();if(await save(()=>db.doc('goals/'+g.id).delete())){$('gd').close();toast('ลบแล้ว','เอากลับมา',()=>save(()=>put(g)))}};
+$('nf').onsubmit=async e=>{e.preventDefault();const n={a:$('na').value.trim(),b:$('nb').value.trim()};if(await save(()=>db.doc('settings/names').set(n)))$('nd').close()};
+
+draw();
+(async()=>{
+  const fail=()=>{if(!ready)$('bh').textContent='เปิดข้อมูลไม่ได้ ตรวจว่าอีเมลนี้มีสิทธิ์และต่อเน็ตอยู่'};
+  window.store.use('assets').then(a=>{assets=a;if($('gd').open)$('gph').hidden=!a}).catch(()=>{});
+  try{db=await window.store.use('db')}catch(e){console.error(e)}
+  if(!db)return fail();
+  db.collection('goals').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;ready=true;goals=s.docs.map(d=>({...d.data(),id:d.id}));draw()},e=>{console.error(e);fail()});
+  db.doc('settings/names').onSnapshot(s=>{names=s.exists?s.data():{};draw()},console.error);
+})();
+}
+</script>
+</body>
+</html>
